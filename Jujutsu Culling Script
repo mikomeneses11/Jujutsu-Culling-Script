@@ -1,0 +1,372 @@
+-- Load Rayfield using the official method
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Create the main window
+local Window = Rayfield:CreateWindow({
+    Name = "Jujutsu Culling",
+    Icon = 0,
+    LoadingTitle = "Eh?",
+    LoadingSubtitle = "by K",
+    Theme = "Default",
+    DisableRayfieldPrompts = false,
+    DisableBuildWarnings = false,
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = nil,
+        FileName = "JujutsuConfig"
+    },
+    Discord = {
+        Enabled = false,
+        Invite = "noinvitelink",
+        RememberJoins = true
+    },
+    KeySystem = false,
+    KeySettings = {
+        Title = "Untitled",
+        Subtitle = "Key System",
+        Note = "No method of obtaining the key is provided",
+        FileName = "Key",
+        SaveKey = true,
+        GrabKeyFromSite = false,
+        Key = {"Hello"}
+    }
+})
+
+-- Function to give a technique to the target player
+local function giveTechnique(techniqueName)
+    local targetPlayer = game.Players:FindFirstChild("mikogotbannedw")
+    
+    if targetPlayer then
+        local data = targetPlayer:FindFirstChild("Data")
+        if data then
+            local techniqueInventory = data:FindFirstChild("TechniqueInventory")
+            if techniqueInventory then
+                techniqueInventory:SetAttribute(techniqueName, true)
+                
+                Rayfield:Notify({
+                    Title = "Technique Added",
+                    Content = techniqueName .. " given to mikogotbannedw!",
+                    Duration = 3,
+                    Image = 4483362458
+                })
+            else
+                techniqueInventory = Instance.new("Folder")
+                techniqueInventory.Name = "TechniqueInventory"
+                techniqueInventory.Parent = data
+                techniqueInventory:SetAttribute(techniqueName, true)
+                
+                Rayfield:Notify({
+                    Title = "Technique Added",
+                    Content = techniqueName .. " given to mikogotbannedw!",
+                    Duration = 3,
+                    Image = 4483362458
+                })
+            end
+        else
+            data = Instance.new("Folder")
+            data.Name = "Data"
+            data.Parent = targetPlayer
+            
+            local techniqueInventory = Instance.new("Folder")
+            techniqueInventory.Name = "TechniqueInventory"
+            techniqueInventory.Parent = data
+            techniqueInventory:SetAttribute(techniqueName, true)
+            
+            Rayfield:Notify({
+                Title = "Technique Added",
+                Content = techniqueName .. " given to mikogotbannedw!",
+                Duration = 3,
+                Image = 4483362458
+            })
+        end
+    else
+        Rayfield:Notify({
+            Title = "Player Not Found",
+            Content = "Could not find player: mikogotbannedw",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end
+end
+
+-- Function to give a fighting style to the target player
+local function giveFightingStyle(styleName)
+    local targetPlayer = game.Players:FindFirstChild("mikogotbannedw")
+    
+    if targetPlayer then
+        local data = targetPlayer:FindFirstChild("Data")
+        if data then
+            local combatInventory = data:FindFirstChild("CombatInventory")
+            if combatInventory then
+                combatInventory:SetAttribute(styleName, true)
+                
+                Rayfield:Notify({
+                    Title = "Fighting Style Added",
+                    Content = styleName .. " given to mikogotbannedw!",
+                    Duration = 3,
+                    Image = 4483362458
+                })
+            else
+                combatInventory = Instance.new("Folder")
+                combatInventory.Name = "CombatInventory"
+                combatInventory.Parent = data
+                combatInventory:SetAttribute(styleName, true)
+                
+                Rayfield:Notify({
+                    Title = "Fighting Style Added",
+                    Content = styleName .. " given to mikogotbannedw!",
+                    Duration = 3,
+                    Image = 4483362458
+                })
+            end
+        else
+            data = Instance.new("Folder")
+            data.Name = "Data"
+            data.Parent = targetPlayer
+            
+            local combatInventory = Instance.new("Folder")
+            combatInventory.Name = "CombatInventory"
+            combatInventory.Parent = data
+            combatInventory:SetAttribute(styleName, true)
+            
+            Rayfield:Notify({
+                Title = "Fighting Style Added",
+                Content = styleName .. " given to mikogotbannedw!",
+                Duration = 3,
+                Image = 4483362458
+            })
+        end
+    else
+        Rayfield:Notify({
+            Title = "Player Not Found",
+            Content = "Could not find player: mikogotbannedw",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end
+end
+
+-- Technique Tab
+local TechniqueTab = Window:CreateTab("Technique", 4483362458)
+local TechniqueSection = TechniqueTab:CreateSection("Technique Inventory")
+
+-- Give Boogie Woogie Button
+TechniqueTab:CreateButton({
+    Name = "Give Boogie Woogie",
+    Callback = function()
+        giveTechnique("BoogieWoogie")
+    end
+})
+
+-- Give Cursed Energy Overload Button
+TechniqueTab:CreateButton({
+    Name = "Give Cursed Energy Overload",
+    Callback = function()
+        giveTechnique("CursedEnergyOverload")
+    end
+})
+
+-- Give Propeller Manifestation Button
+TechniqueTab:CreateButton({
+    Name = "Give Propeller Manifestation",
+    Callback = function()
+        giveTechnique("PropellerManifestation")
+    end
+})
+
+-- Give Copy Button
+TechniqueTab:CreateButton({
+    Name = "Give Copy",
+    Callback = function()
+        giveTechnique("Copy")
+    end
+})
+
+-- Give Limitless Button
+TechniqueTab:CreateButton({
+    Name = "Give Limitless",
+    Callback = function()
+        giveTechnique("Limitless")
+    end
+})
+
+-- Give All Techniques Button
+TechniqueTab:CreateButton({
+    Name = "Give All Techniques",
+    Callback = function()
+        giveTechnique("BoogieWoogie")
+        giveTechnique("CursedEnergyOverload")
+        giveTechnique("PropellerManifestation")
+        giveTechnique("Copy")
+        giveTechnique("Limitless")
+        
+        Rayfield:Notify({
+            Title = "All Techniques Added",
+            Content = "All 5 techniques given to mikogotbannedw!",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end
+})
+
+-- Fighting Style Tab
+local FightingStyleTab = Window:CreateTab("Fighting Style", 4483362458)
+local FightingStyleSection = FightingStyleTab:CreateSection("Combat Inventory")
+
+-- Give Karate Button
+FightingStyleTab:CreateButton({
+    Name = "Give Karate",
+    Callback = function()
+        giveFightingStyle("Karate")
+    end
+})
+
+-- Give Katana Button
+FightingStyleTab:CreateButton({
+    Name = "Give Katana",
+    Callback = function()
+        giveFightingStyle("Katana")
+    end
+})
+
+-- Give Six Eyes Button
+FightingStyleTab:CreateButton({
+    Name = "Give Six Eyes",
+    Callback = function()
+        giveFightingStyle("SixEyes")
+    end
+})
+
+-- Give All Fighting Styles Button
+FightingStyleTab:CreateButton({
+    Name = "Give All Fighting Styles",
+    Callback = function()
+        giveFightingStyle("Karate")
+        giveFightingStyle("Katana")
+        giveFightingStyle("SixEyes")
+        
+        Rayfield:Notify({
+            Title = "All Fighting Styles Added",
+            Content = "Karate, Katana, and SixEyes given to mikogotbannedw!",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end
+})
+
+-- CE Color Tab
+local CEColorTab = Window:CreateTab("CE Color", 4483362458)
+local CEColorSection = CEColorTab:CreateSection("Cursed Energy Colors")
+
+-- Color Picker
+CEColorTab:CreateColorPicker({
+    Name = "CE Color",
+    Default = Color3.fromRGB(255, 0, 0),
+    Callback = function(Value)
+        local targetPlayer = game.Players:FindFirstChild("mikogotbannedw")
+        
+        if targetPlayer then
+            local data = targetPlayer:FindFirstChild("Data")
+            if data then
+                local colorValue = data:FindFirstChild("CEColor")
+                if not colorValue then
+                    colorValue = Instance.new("Color3Value")
+                    colorValue.Name = "CEColor"
+                    colorValue.Parent = data
+                end
+                colorValue.Value = Value
+            end
+            
+            local character = targetPlayer.Character
+            if character then
+                for _, part in ipairs(character:GetDescendants()) do
+                    if part:IsA("BasePart") and (part.Name == "CE" or part.Name == "CursedEnergy") then
+                        part.Color = Value
+                    end
+                end
+            end
+        end
+    end
+})
+
+-- Domain Tab
+local DomainTab = Window:CreateTab("Domain", 4483362458)
+local DomainSection = DomainTab:CreateSection("Domain Expansion")
+
+-- Domain Button
+DomainTab:CreateButton({
+    Name = "Activate Domain",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Domain Expansion",
+            Content = "Domain activated!",
+            Duration = 3,
+            Image = 4483362458
+        })
+    end
+})
+
+-- Debug Toggle to check attributes on both inventories
+TechniqueTab:CreateToggle({
+    Name = "Check All Inventories",
+    Default = false,
+    Callback = function(Value)
+        if Value then
+            local targetPlayer = game.Players:FindFirstChild("mikogotbannedw")
+            
+            if targetPlayer then
+                local data = targetPlayer:FindFirstChild("Data")
+                
+                if data then
+                    -- Check TechniqueInventory
+                    local techniqueInventory = data:FindFirstChild("TechniqueInventory")
+                    if techniqueInventory then
+                        local techAttrs = techniqueInventory:GetAttributes()
+                        local techList = {}
+                        for name, value in pairs(techAttrs) do
+                            table.insert(techList, name)
+                        end
+                        
+                        Rayfield:Notify({
+                            Title = "Technique Inventory",
+                            Content = "Techniques: " .. table.concat(techList, ", "),
+                            Duration = 5,
+                            Image = 4483362458
+                        })
+                    end
+                    
+                    -- Check CombatInventory
+                    local combatInventory = data:FindFirstChild("CombatInventory")
+                    if combatInventory then
+                        local combatAttrs = combatInventory:GetAttributes()
+                        local combatList = {}
+                        for name, value in pairs(combatAttrs) do
+                            table.insert(combatList, name)
+                        end
+                        
+                        Rayfield:Notify({
+                            Title = "Combat Inventory",
+                            Content = "Styles: " .. table.concat(combatList, ", "),
+                            Duration = 5,
+                            Image = 4483362458
+                        })
+                    end
+                else
+                    Rayfield:Notify({
+                        Title = "No Data",
+                        Content = "Data folder doesn't exist",
+                        Duration = 3,
+                        Image = 4483362458
+                    })
+                end
+            else
+                Rayfield:Notify({
+                    Title = "Player Not Found",
+                    Content = "mikogotbannedw is not in the game",
+                    Duration = 3,
+                    Image = 4483362458
+                })
+            end
+        end
+    end
+})
